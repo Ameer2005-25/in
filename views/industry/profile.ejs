@@ -1,0 +1,45 @@
+<section class="shell page-header">
+  <div>
+    <span class="eyebrow">Company Profile</span>
+    <h1>Tell students who you are.</h1>
+    <p>A strong industry profile builds trust and improves application quality.</p>
+  </div>
+</section>
+
+<section class="shell card">
+  <form action="/industry/profile" method="post" class="form-grid">
+    <label class="field">
+      <span>Company name</span>
+      <input type="text" name="companyName" value="<%= profile?.company_name || '' %>" required />
+    </label>
+
+    <label class="field">
+      <span>Industry</span>
+      <input type="text" name="industry" value="<%= profile?.industry || '' %>" required />
+    </label>
+
+    <label class="field">
+      <span>Website</span>
+      <input type="url" name="website" value="<%= profile?.website || '' %>" />
+    </label>
+
+    <label class="field">
+      <span>Location</span>
+      <input type="text" name="location" value="<%= profile?.location || '' %>" required />
+    </label>
+
+    <label class="field field--full">
+      <span>Contact person</span>
+      <input type="text" name="contactPerson" value="<%= profile?.contact_person || '' %>" />
+    </label>
+
+    <label class="field field--full">
+      <span>Description</span>
+      <textarea name="description" rows="7" placeholder="Describe your company, culture, and what interns will learn."><%= profile?.description || '' %></textarea>
+    </label>
+
+    <div class="form-actions form-actions--full">
+      <button class="btn btn--primary" type="submit">Save company profile</button>
+    </div>
+  </form>
+</section>

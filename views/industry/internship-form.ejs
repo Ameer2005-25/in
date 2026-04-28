@@ -1,0 +1,75 @@
+<section class="shell page-header">
+  <div>
+    <span class="eyebrow"><%= internship ? 'Edit internship' : 'New internship' %></span>
+    <h1><%= internship ? 'Refine the listing before more applicants arrive.' : 'Create an internship students will want to apply for.' %></h1>
+    <p>Include clear expectations, requirements, and deadlines so students can self-select well.</p>
+  </div>
+</section>
+
+<section class="shell card">
+  <form action="<%= internship ? `/industry/internships/${internship.id}/edit` : '/industry/internships/new' %>" method="post" class="form-grid">
+    <label class="field field--full">
+      <span>Title</span>
+      <input type="text" name="title" value="<%= internship?.title || '' %>" required />
+    </label>
+
+    <label class="field">
+      <span>Location</span>
+      <input type="text" name="location" value="<%= internship?.location || '' %>" required />
+    </label>
+
+    <label class="field">
+      <span>Work mode</span>
+      <select name="workMode" required>
+        <option value="">Select mode</option>
+        <% workModes.forEach((mode) => { %>
+          <option value="<%= mode %>" <%= internship?.work_mode === mode || internship?.workMode === mode ? 'selected' : '' %>><%= mode %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Industry</span>
+      <input type="text" name="industry" value="<%= internship?.industry || '' %>" required />
+    </label>
+
+    <label class="field">
+      <span>Duration in weeks</span>
+      <input type="number" name="durationWeeks" value="<%= internship?.duration_weeks || internship?.durationWeeks || '' %>" required />
+    </label>
+
+    <label class="field">
+      <span>Stipend</span>
+      <input type="text" name="stipend" value="<%= internship?.stipend || '' %>" placeholder="₹20,000 / month" />
+    </label>
+
+    <label class="field">
+      <span>Deadline</span>
+      <input type="date" name="applicationDeadline" value="<%= internship?.application_deadline || internship?.applicationDeadline || '' %>" required />
+    </label>
+
+    <label class="field">
+      <span>Status</span>
+      <select name="status">
+        <% internshipStatuses.forEach((status) => { %>
+          <option value="<%= status %>" <%= (internship?.status || 'open') === status ? 'selected' : '' %>><%= helpers.statusLabel(status) %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label class="field field--full">
+      <span>Description</span>
+      <textarea name="description" rows="7" required><%= internship?.description || '' %></textarea>
+    </label>
+
+    <label class="field field--full">
+      <span>Requirements</span>
+      <textarea name="requirements" rows="7" required><%= internship?.requirements || '' %></textarea>
+    </label>
+
+    <div class="form-actions form-actions--full">
+      <button class="btn btn--primary" type="submit"><%= internship ? 'Save changes' : 'Publish internship' %></button>
+      <a class="btn btn--ghost" href="/industry/internships">Cancel</a>
+    </div>
+  </form>
+</section>

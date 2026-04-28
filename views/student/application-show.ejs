@@ -1,0 +1,91 @@
+<section class="shell detail-hero">
+  <div class="detail-hero__content">
+    <span class="eyebrow"><%= application.company_name %></span>
+    <h1><%= application.title %></h1>
+    <p>Your application is currently being tracked inside the platform.</p>
+    <div class="chip-row">
+      <span class="badge badge--<%= helpers.statusTone(application.status) %>"><%= helpers.statusLabel(application.status) %></span>
+      <span class="badge badge--neutral"><%= application.location %></span>
+      <span class="badge badge--info"><%= application.work_mode %></span>
+    </div>
+  </div>
+
+  <aside class="detail-panel">
+    <div class="detail-panel__meta">
+      <div>
+        <span>Applied on</span>
+        <strong><%= helpers.formatDateTime(application.applied_at) %></strong>
+      </div>
+      <div>
+        <span>Deadline</span>
+        <strong><%= helpers.formatDate(application.application_deadline) %></strong>
+      </div>
+      <div>
+        <span>Duration</span>
+        <strong><%= application.duration_weeks %> weeks</strong>
+      </div>
+      <div>
+        <span>Stipend</span>
+        <strong><%= application.stipend || 'Not disclosed' %></strong>
+      </div>
+    </div>
+
+    <% if (application.interview_at) { %>
+      <div class="notice-card">
+        <strong>Interview scheduled</strong>
+        <p><%= helpers.formatDateTime(application.interview_at) %></p>
+      </div>
+    <% } %>
+
+    <% if (!['accepted', 'rejected', 'withdrawn'].includes(application.status)) { %>
+      <form action="/student/applications/<%= application.id %>/withdraw" method="post">
+        <button class="btn btn--danger btn--block" type="submit">Withdraw application</button>
+      </form>
+    <% } %>
+  </aside>
+</section>
+
+<section class="shell split-layout">
+  <article class="card">
+    <div class="card-head">
+      <h2>Your cover letter</h2>
+      <form action="/reports/application/<%= application.id %>" method="post">
+        <input type="hidden" name="reason" value="User requested admin review for this application thread." />
+        <button class="btn btn--ghost btn--small" type="submit">Report issue</button>
+      </form>
+    </div>
+    <p><%= application.cover_letter %></p>
+    <% if (application.industry_notes) { %>
+      <div class="note-box">
+        <strong>Recruiter notes</strong>
+        <p><%= application.industry_notes %></p>
+      </div>
+    <% } %>
+  </article>
+
+  <article class="card">
+    <h2>Conversation</h2>
+    <div class="conversation">
+      <% if (!messages.length) { %>
+        <p class="muted">No messages yet.</p>
+      <% } %>
+      <% messages.forEach((message) => { %>
+        <div class="message message--<%= message.sender_role %>">
+          <div class="message__meta">
+            <strong><%= message.sender_name %></strong>
+            <span><%= helpers.formatDateTime(message.created_at) %></span>
+          </div>
+          <p><%= message.body %></p>
+        </div>
+      <% }) %>
+    </div>
+
+    <form action="/student/applications/<%= application.id %>/messages" method="post" class="form-stack">
+      <label class="field">
+        <span>Reply to recruiter</span>
+        <textarea name="body" rows="4" placeholder="Write your message here." required></textarea>
+      </label>
+      <button class="btn btn--primary" type="submit">Send message</button>
+    </form>
+  </article>
+</section>

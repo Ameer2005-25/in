@@ -1,0 +1,22 @@
+<section class="shell page-header">
+  <div>
+    <span class="eyebrow">Activity Monitor</span>
+    <h1>Recent platform activity.</h1>
+    <p>Audit the most recent operational actions across students, industries, admins, and system events.</p>
+  </div>
+</section>
+
+<section class="shell card">
+  <div class="timeline">
+    <% activities.forEach((activity) => { %>
+      <div class="timeline-item">
+        <strong><%= activity.full_name || 'System' %></strong>
+        <p><%= activity.action %></p>
+        <% if (activity.metadata) { %>
+          <small><%= activity.metadata %></small>
+        <% } %>
+        <small><%= helpers.formatDateTime(activity.created_at) %></small>
+      </div>
+    <% }) %>
+  </div>
+</section>

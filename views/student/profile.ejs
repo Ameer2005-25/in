@@ -1,0 +1,70 @@
+<section class="shell page-header">
+  <div>
+    <span class="eyebrow">Student Profile</span>
+    <h1>Present your skills clearly.</h1>
+    <p>Recruiters use this profile and your uploaded resume to review your applications.</p>
+  </div>
+</section>
+
+<section class="shell card">
+  <form action="/student/profile" method="post" enctype="multipart/form-data" class="form-grid">
+    <label class="field field--full">
+      <span>Headline</span>
+      <input type="text" name="headline" value="<%= profile?.headline || '' %>" placeholder="Aspiring full-stack developer passionate about internships" />
+    </label>
+
+    <label class="field">
+      <span>College</span>
+      <input type="text" name="college" value="<%= profile?.college || '' %>" required />
+    </label>
+
+    <label class="field">
+      <span>Degree</span>
+      <input type="text" name="degree" value="<%= profile?.degree || '' %>" required />
+    </label>
+
+    <label class="field">
+      <span>Graduation year</span>
+      <input type="number" name="graduationYear" value="<%= profile?.graduation_year || '' %>" />
+    </label>
+
+    <label class="field">
+      <span>Location</span>
+      <input type="text" name="location" value="<%= profile?.location || '' %>" required />
+    </label>
+
+    <label class="field field--full">
+      <span>Skills</span>
+      <input type="text" name="skills" value="<%= profile?.skills || '' %>" placeholder="Node.js, SQL, UI Design, React" />
+    </label>
+
+    <label class="field">
+      <span>Phone</span>
+      <input type="text" name="phone" value="<%= profile?.phone || '' %>" />
+    </label>
+
+    <label class="field">
+      <span>Portfolio URL</span>
+      <input type="url" name="portfolioUrl" value="<%= profile?.portfolio_url || '' %>" />
+    </label>
+
+    <label class="field field--full">
+      <span>Bio</span>
+      <textarea name="bio" rows="6" placeholder="Add a short summary about your interests, projects, and strengths."><%= profile?.bio || '' %></textarea>
+    </label>
+
+    <label class="field field--full">
+      <span>Resume</span>
+      <input type="file" name="resume" accept=".pdf,.doc,.docx" />
+      <% if (profile?.resume_path) { %>
+        <small class="field__hint">Resume uploaded and ready for applications.</small>
+      <% } else { %>
+        <small class="field__hint">Accepted formats: PDF, DOC, DOCX up to 5 MB.</small>
+      <% } %>
+    </label>
+
+    <div class="form-actions form-actions--full">
+      <button class="btn btn--primary" type="submit">Save profile</button>
+    </div>
+  </form>
+</section>

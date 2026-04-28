@@ -1,0 +1,8 @@
+<section class="empty-state">
+  <div class="empty-state__shape"></div>
+  <h3><%= title %></h3>
+  <p><%= text %></p>
+  <% if (actionHref && actionLabel) { %>
+    <a class="btn btn--primary" href="<%= actionHref %>"><%= actionLabel %></a>
+  <% } %>
+</section>

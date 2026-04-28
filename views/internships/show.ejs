@@ -1,0 +1,109 @@
+<section class="shell detail-hero">
+  <div class="detail-hero__content">
+    <span class="eyebrow"><%= internship.company_name %></span>
+    <h1><%= internship.title %></h1>
+    <p><%= internship.description %></p>
+    <div class="chip-row">
+      <span class="badge badge--info"><%= internship.work_mode %></span>
+      <span class="badge badge--accent"><%= internship.industry %></span>
+      <span class="badge badge--neutral"><%= internship.location %></span>
+      <span class="badge badge--<%= helpers.statusTone(internship.status) %>"><%= helpers.statusLabel(internship.status) %></span>
+    </div>
+  </div>
+
+  <aside class="detail-panel">
+    <div class="detail-panel__meta">
+      <div>
+        <span>Duration</span>
+        <strong><%= internship.duration_weeks %> weeks</strong>
+      </div>
+      <div>
+        <span>Stipend</span>
+        <strong><%= internship.stipend || 'Not disclosed' %></strong>
+      </div>
+      <div>
+        <span>Deadline</span>
+        <strong><%= helpers.formatDate(internship.application_deadline) %></strong>
+      </div>
+      <div>
+        <span>Applications</span>
+        <strong><%= internship.application_count %></strong>
+      </div>
+    </div>
+
+    <% if (!currentUser) { %>
+      <a class="btn btn--primary btn--block" href="/login">Login to apply</a>
+    <% } %>
+
+    <% if (currentUser?.role === 'student' && !existingApplication) { %>
+      <form action="/student/internships/<%= internship.id %>/apply" method="post" class="form-stack">
+        <label class="field">
+          <span>Cover letter</span>
+          <textarea name="coverLetter" rows="6" placeholder="Tell the recruiter why you are a strong fit." required></textarea>
+        </label>
+        <button class="btn btn--primary btn--block" type="submit">Apply now</button>
+      </form>
+    <% } %>
+
+    <% if (currentUser?.role === 'student' && existingApplication) { %>
+      <div class="notice-card">
+        <span class="badge badge--<%= helpers.statusTone(existingApplication.status) %>"><%= helpers.statusLabel(existingApplication.status) %></span>
+        <p>You have already applied for this internship.</p>
+        <a class="btn btn--secondary btn--block" href="/student/applications/<%= existingApplication.id %>">View application</a>
+      </div>
+    <% } %>
+
+    <% if (currentUser) { %>
+      <form action="/reports/internship/<%= internship.id %>" method="post" class="form-stack report-box">
+        <label class="field">
+          <span>Report this listing</span>
+          <textarea name="reason" rows="3" placeholder="Share any concern for admin review." required></textarea>
+        </label>
+        <button class="btn btn--ghost btn--block" type="submit">Submit report</button>
+      </form>
+    <% } %>
+  </aside>
+</section>
+
+<section class="shell split-layout">
+  <article class="card">
+    <h2>Requirements</h2>
+    <p><%= internship.requirements %></p>
+  </article>
+  <article class="card">
+    <h2>About the company</h2>
+    <p><%= internship.company_description || 'Company details will be updated by the recruiter.' %></p>
+    <div class="card-meta">
+      <span><%= internship.company_location %></span>
+      <% if (internship.website) { %>
+        <a href="<%= internship.website %>" target="_blank" rel="noreferrer">Company website</a>
+      <% } %>
+      <span>Recruiter: <%= internship.recruiter_name %></span>
+    </div>
+  </article>
+</section>
+
+<section class="shell section-header">
+  <div>
+    <span class="eyebrow">More options</span>
+    <h2>Related internships</h2>
+  </div>
+</section>
+
+<section class="shell card-grid">
+  <% if (!relatedInternships.length) { %>
+    <%- include('../partials/empty-state', { title: 'No related internships yet', text: 'More similar opportunities will appear here as companies post them.', actionHref: '/internships', actionLabel: 'Browse all internships' }) %>
+  <% } %>
+
+  <% relatedInternships.forEach((item) => { %>
+    <article class="card internship-card">
+      <h3><a href="/internships/<%= item.id %>"><%= item.title %></a></h3>
+      <p class="muted"><%= item.company_name %> • <%= item.location %></p>
+      <div class="card-meta">
+        <span><%= item.work_mode %></span>
+        <span><%= item.duration_weeks %> weeks</span>
+        <span><%= helpers.relativeDeadline(item.application_deadline) %></span>
+      </div>
+    </article>
+  <% }) %>
+</section>

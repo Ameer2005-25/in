@@ -1,0 +1,37 @@
+<section class="shell page-header page-header--row">
+  <div>
+    <span class="eyebrow">Internship Management</span>
+    <h1>Publish and control your internship listings.</h1>
+    <p>Create, edit, or archive openings while tracking applicant volume per role.</p>
+  </div>
+  <a class="btn btn--primary" href="/industry/internships/new">Post internship</a>
+</section>
+
+<section class="shell card-grid">
+  <% if (!internships.length) { %>
+    <%- include('../partials/empty-state', { title: 'No internships posted yet', text: 'Post your first opportunity to start receiving applications.', actionHref: '/industry/internships/new', actionLabel: 'Post internship' }) %>
+  <% } %>
+
+  <% internships.forEach((internship) => { %>
+    <article class="card internship-card">
+      <div class="internship-card__top">
+        <span class="badge badge--<%= helpers.statusTone(internship.status) %>"><%= helpers.statusLabel(internship.status) %></span>
+        <span class="badge badge--accent"><%= internship.applicant_count %> applicants</span>
+      </div>
+      <h2><%= internship.title %></h2>
+      <p class="muted"><%= internship.location %> • <%= internship.work_mode %></p>
+      <div class="card-meta">
+        <span><%= internship.industry %></span>
+        <span><%= internship.duration_weeks %> weeks</span>
+        <span><%= helpers.formatDate(internship.application_deadline) %></span>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn--secondary btn--small" href="/industry/internships/<%= internship.id %>/edit">Edit</a>
+        <a class="btn btn--ghost btn--small" href="/industry/applications?internshipId=<%= internship.id %>">View applicants</a>
+        <form action="/industry/internships/<%= internship.id %>/delete" method="post">
+          <button class="btn btn--danger btn--small" type="submit">Archive</button>
+        </form>
+      </div>
+    </article>
+  <% }) %>
+</section>

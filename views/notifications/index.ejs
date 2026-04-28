@@ -1,0 +1,43 @@
+<section class="shell page-header page-header--row">
+  <div>
+    <span class="eyebrow">Inbox</span>
+    <h1>Your notifications</h1>
+    <p>Track application updates, interview invitations, messages, and system alerts in one place.</p>
+  </div>
+
+  <% if (notifications.length) { %>
+    <form action="/notifications/read-all" method="post">
+      <button class="btn btn--ghost" type="submit">Mark all as read</button>
+    </form>
+  <% } %>
+</section>
+
+<section class="shell stack">
+  <% if (!notifications.length) { %>
+    <%- include('../partials/empty-state', { title: 'No notifications yet', text: 'Updates will appear here when applications move forward or new messages arrive.', actionHref: '/internships', actionLabel: 'Browse internships' }) %>
+  <% } %>
+
+  <% notifications.forEach((notification) => { %>
+    <article class="card notification-card <%= notification.is_read ? '' : 'notification-card--unread' %>">
+      <div class="notification-card__body">
+        <div class="card-meta">
+          <span class="badge badge--<%= notification.is_read ? 'neutral' : 'accent' %>"><%= notification.is_read ? 'Read' : 'Unread' %></span>
+          <span><%= helpers.formatDateTime(notification.created_at) %></span>
+        </div>
+        <h2><%= notification.title %></h2>
+        <p><%= notification.body %></p>
+      </div>
+
+      <div class="notification-card__actions">
+        <% if (notification.link) { %>
+          <a class="btn btn--secondary btn--small" href="<%= notification.link %>">Open</a>
+        <% } %>
+        <% if (!notification.is_read) { %>
+          <form action="/notifications/<%= notification.id %>/read" method="post">
+            <button class="btn btn--ghost btn--small" type="submit">Mark as read</button>
+          </form>
+        <% } %>
+      </div>
+    </article>
+  <% }) %>
+</section>

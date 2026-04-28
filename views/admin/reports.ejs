@@ -1,0 +1,66 @@
+<section class="shell page-header">
+  <div>
+    <span class="eyebrow">Reports and Disputes</span>
+    <h1>Resolve issues raised by platform users.</h1>
+    <p>Review flagged content, moderation requests, and dispute-related notes from across the app.</p>
+  </div>
+</section>
+
+<section class="shell filter-card">
+  <form action="/admin/reports" method="get" class="form-grid form-grid--compact">
+    <label class="field">
+      <span>Status</span>
+      <select name="status">
+        <option value="">All statuses</option>
+        <% reportStatuses.forEach((item) => { %>
+          <option value="<%= item %>" <%= status === item ? 'selected' : '' %>><%= helpers.statusLabel(item) %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <button class="btn btn--primary" type="submit">Filter</button>
+      <a class="btn btn--ghost" href="/admin/reports">Reset</a>
+    </div>
+  </form>
+</section>
+
+<section class="shell stack">
+  <% if (!reports.length) { %>
+    <%- include('../partials/empty-state', { title: 'No reports found', text: 'All clear for now. New moderation requests will appear here.', actionHref: '/admin/dashboard', actionLabel: 'Back to dashboard' }) %>
+  <% } %>
+
+  <% reports.forEach((report) => { %>
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <span class="badge badge--<%= helpers.statusTone(report.status) %>"><%= helpers.statusLabel(report.status) %></span>
+          <h2><%= helpers.titleize(report.target_type) %> report by <%= report.reporter_name %></h2>
+        </div>
+        <small><%= helpers.formatDateTime(report.created_at) %></small>
+      </div>
+
+      <p><%= report.reason %></p>
+
+      <form action="/admin/reports/<%= report.id %>/resolve" method="post" class="form-grid form-grid--compact">
+        <label class="field">
+          <span>Update status</span>
+          <select name="status">
+            <% reportStatuses.forEach((item) => { %>
+              <option value="<%= item %>" <%= report.status === item ? 'selected' : '' %>><%= helpers.statusLabel(item) %></option>
+            <% }) %>
+          </select>
+        </label>
+
+        <label class="field field--full">
+          <span>Admin notes</span>
+          <textarea name="adminNotes" rows="4" placeholder="Record the resolution or moderation action."><%= report.admin_notes || '' %></textarea>
+        </label>
+
+        <div class="form-actions form-actions--full">
+          <button class="btn btn--primary" type="submit">Save report update</button>
+        </div>
+      </form>
+    </article>
+  <% }) %>
+</section>

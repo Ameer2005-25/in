@@ -1,0 +1,58 @@
+<section class="shell page-header page-header--row">
+  <div>
+    <span class="eyebrow">Application Tracking</span>
+    <h1>Follow every application in one place.</h1>
+    <p>Monitor status updates, interview schedules, and recruiter responses.</p>
+  </div>
+  <a class="btn btn--primary" href="/internships">Apply to more roles</a>
+</section>
+
+<section class="shell filter-card">
+  <form action="/student/applications" method="get" class="form-grid form-grid--compact">
+    <label class="field">
+      <span>Status</span>
+      <select name="status">
+        <option value="">All statuses</option>
+        <% constants.applicationStatuses.forEach((item) => { %>
+          <option value="<%= item %>" <%= status === item ? 'selected' : '' %>><%= helpers.statusLabel(item) %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <button class="btn btn--primary" type="submit">Filter</button>
+      <a class="btn btn--ghost" href="/student/applications">Reset</a>
+    </div>
+  </form>
+</section>
+
+<section class="shell">
+  <% if (!applications.length) { %>
+    <%- include('../partials/empty-state', { title: 'No applications found', text: 'Apply to internships to start tracking progress here.', actionHref: '/internships', actionLabel: 'Browse internships' }) %>
+  <% } else { %>
+    <div class="table-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Internship</th>
+            <th>Company</th>
+            <th>Mode</th>
+            <th>Deadline</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% applications.forEach((application) => { %>
+            <tr>
+              <td><a href="/student/applications/<%= application.id %>"><%= application.title %></a></td>
+              <td><%= application.company_name %></td>
+              <td><%= application.work_mode %></td>
+              <td><%= helpers.formatDate(application.application_deadline) %></td>
+              <td><span class="badge badge--<%= helpers.statusTone(application.status) %>"><%= helpers.statusLabel(application.status) %></span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>

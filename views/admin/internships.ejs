@@ -1,0 +1,64 @@
+<section class="shell page-header">
+  <div>
+    <span class="eyebrow">Internship Oversight</span>
+    <h1>Review and moderate internship listings.</h1>
+    <p>Open, close, or archive listings while keeping track of applicant volume.</p>
+  </div>
+</section>
+
+<section class="shell filter-card">
+  <form action="/admin/internships" method="get" class="form-grid form-grid--compact">
+    <label class="field">
+      <span>Status</span>
+      <select name="status">
+        <option value="">All statuses</option>
+        <% internshipStatuses.forEach((item) => { %>
+          <option value="<%= item %>" <%= status === item ? 'selected' : '' %>><%= helpers.statusLabel(item) %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <button class="btn btn--primary" type="submit">Filter</button>
+      <a class="btn btn--ghost" href="/admin/internships">Reset</a>
+    </div>
+  </form>
+</section>
+
+<section class="shell">
+  <div class="table-card">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>Company</th>
+          <th>Location</th>
+          <th>Applicants</th>
+          <th>Status</th>
+          <th>Update</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% internships.forEach((internship) => { %>
+          <tr>
+            <td><%= internship.title %></td>
+            <td><%= internship.company_name %></td>
+            <td><%= internship.location %></td>
+            <td><%= internship.applicant_count %></td>
+            <td><span class="badge badge--<%= helpers.statusTone(internship.status) %>"><%= helpers.statusLabel(internship.status) %></span></td>
+            <td>
+              <form action="/admin/internships/<%= internship.id %>/status" method="post" class="inline-form">
+                <select name="status">
+                  <% internshipStatuses.forEach((item) => { %>
+                    <option value="<%= item %>" <%= internship.status === item ? 'selected' : '' %>><%= helpers.statusLabel(item) %></option>
+                  <% }) %>
+                </select>
+                <button class="btn btn--secondary btn--small" type="submit">Save</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

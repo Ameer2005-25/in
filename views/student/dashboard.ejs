@@ -1,0 +1,95 @@
+<section class="shell page-header">
+  <div>
+    <span class="eyebrow">Student Dashboard</span>
+    <h1>Manage your internship journey.</h1>
+    <p>Track applications, discover new roles, and stay updated on recruiter activity.</p>
+  </div>
+</section>
+
+<section class="shell stats-grid">
+  <article class="metric-card">
+    <span class="metric-card__label">Total applications</span>
+    <strong><%= counts.total || 0 %></strong>
+  </article>
+  <article class="metric-card">
+    <span class="metric-card__label">Under review</span>
+    <strong><%= counts.under_review || 0 %></strong>
+  </article>
+  <article class="metric-card">
+    <span class="metric-card__label">Interviews</span>
+    <strong><%= counts.interviews || 0 %></strong>
+  </article>
+  <article class="metric-card">
+    <span class="metric-card__label">Accepted</span>
+    <strong><%= counts.accepted || 0 %></strong>
+  </article>
+</section>
+
+<% if (!profile?.resume_path) { %>
+  <section class="shell">
+    <div class="notice-card notice-card--warning">
+      <strong>Your profile is missing a resume.</strong>
+      <p>Upload a resume to start applying directly through the platform.</p>
+      <a class="btn btn--secondary" href="/student/profile">Complete profile</a>
+    </div>
+  </section>
+<% } %>
+
+<section class="shell dashboard-grid">
+  <article class="card">
+    <div class="card-head">
+      <h2>Recent applications</h2>
+      <a href="/student/applications">View all</a>
+    </div>
+    <% if (!recentApplications.length) { %>
+      <%- include('../partials/empty-state', { title: 'No applications yet', text: 'Start browsing internships and apply when you find a good match.', actionHref: '/internships', actionLabel: 'Browse internships' }) %>
+    <% } %>
+    <% recentApplications.forEach((application) => { %>
+      <a class="list-row" href="/student/applications/<%= application.id %>">
+        <div>
+          <strong><%= application.title %></strong>
+          <p><%= application.company_name %> • <%= application.location %></p>
+        </div>
+        <span class="badge badge--<%= helpers.statusTone(application.status) %>"><%= helpers.statusLabel(application.status) %></span>
+      </a>
+    <% }) %>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <h2>Recommended internships</h2>
+      <a href="/internships">Browse more</a>
+    </div>
+    <% if (!recommendedInternships.length) { %>
+      <%- include('../partials/empty-state', { title: 'Recommendations will appear here', text: 'Update your profile skills and location to get sharper matches.', actionHref: '/student/profile', actionLabel: 'Update profile' }) %>
+    <% } %>
+    <% recommendedInternships.forEach((internship) => { %>
+      <a class="list-row" href="/internships/<%= internship.id %>">
+        <div>
+          <strong><%= internship.title %></strong>
+          <p><%= internship.company_name %> • <%= internship.location %> • <%= internship.work_mode %></p>
+        </div>
+        <span class="badge badge--accent"><%= internship.duration_weeks %> weeks</span>
+      </a>
+    <% }) %>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <h2>Latest notifications</h2>
+      <a href="/notifications">Open inbox</a>
+    </div>
+    <% if (!latestNotifications.length) { %>
+      <%- include('../partials/empty-state', { title: 'No alerts yet', text: 'Notifications appear here when recruiters respond or application status changes.', actionHref: '/notifications', actionLabel: 'Open inbox' }) %>
+    <% } %>
+    <% latestNotifications.forEach((notification) => { %>
+      <a class="list-row" href="<%= notification.link || '/notifications' %>">
+        <div>
+          <strong><%= notification.title %></strong>
+          <p><%= notification.body %></p>
+        </div>
+        <span class="badge badge--<%= notification.is_read ? 'neutral' : 'danger' %>"><%= notification.is_read ? 'Read' : 'New' %></span>
+      </a>
+    <% }) %>
+  </article>
+</section>

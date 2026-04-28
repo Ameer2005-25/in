@@ -1,0 +1,21 @@
+services:
+  - type: web
+    runtime: node
+    name: intern-platform
+    plan: starter
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    disk:
+      name: storage
+      mountPath: /opt/render/project/src/storage
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: APP_URL
+        sync: false

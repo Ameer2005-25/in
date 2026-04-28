@@ -1,0 +1,67 @@
+<section class="shell page-header">
+  <div>
+    <span class="eyebrow">Applicant Review</span>
+    <h1>Sort, review, and act on applications.</h1>
+    <p>Use filters to focus on shortlisted, interview-ready, or newly submitted candidates.</p>
+  </div>
+</section>
+
+<section class="shell filter-card">
+  <form action="/industry/applications" method="get" class="form-grid form-grid--compact">
+    <label class="field">
+      <span>Status</span>
+      <select name="status">
+        <option value="">All statuses</option>
+        <% applicationStatuses.forEach((item) => { %>
+          <option value="<%= item %>" <%= filters.status === item ? 'selected' : '' %>><%= helpers.statusLabel(item) %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Internship</span>
+      <select name="internshipId">
+        <option value="">All internships</option>
+        <% internships.forEach((internship) => { %>
+          <option value="<%= internship.id %>" <%= filters.internshipId === String(internship.id) ? 'selected' : '' %>><%= internship.title %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <div class="form-actions">
+      <button class="btn btn--primary" type="submit">Filter</button>
+      <a class="btn btn--ghost" href="/industry/applications">Reset</a>
+    </div>
+  </form>
+</section>
+
+<section class="shell">
+  <% if (!applications.length) { %>
+    <%- include('../partials/empty-state', { title: 'No applications found', text: 'Applications will show here after students start applying.', actionHref: '/industry/internships/new', actionLabel: 'Post internship' }) %>
+  <% } else { %>
+    <div class="table-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>Internship</th>
+            <th>Education</th>
+            <th>Status</th>
+            <th>Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% applications.forEach((application) => { %>
+            <tr>
+              <td><a href="/industry/applications/<%= application.id %>"><%= application.student_name %></a></td>
+              <td><%= application.title %></td>
+              <td><%= [application.degree, application.college].filter(Boolean).join(' • ') || 'Not provided' %></td>
+              <td><span class="badge badge--<%= helpers.statusTone(application.status) %>"><%= helpers.statusLabel(application.status) %></span></td>
+              <td><%= helpers.formatDateTime(application.updated_at) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>

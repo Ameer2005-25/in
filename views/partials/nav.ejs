@@ -1,0 +1,75 @@
+<%
+  const roleHome = currentUser
+    ? currentUser.role === 'student'
+      ? '/student/dashboard'
+      : currentUser.role === 'industry'
+        ? '/industry/dashboard'
+        : '/admin/dashboard'
+    : '/';
+%>
+
+<header class="topbar">
+  <div class="shell topbar__inner">
+    <a class="brand" href="<%= roleHome %>">
+      <span class="brand__mark">IP</span>
+      <span class="brand__text">
+        <strong>Intern Platform</strong>
+        <small>Students meet industry</small>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" data-nav-toggle aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav" data-nav-menu>
+      <a class="<%= helpers.isActivePath(currentPath, '/') %>" href="/">Home</a>
+      <a class="<%= helpers.isActivePath(currentPath, '/internships') %>" href="/internships">Browse</a>
+      <a class="<%= helpers.isActivePath(currentPath, '/privacy') %>" href="/privacy">Privacy</a>
+
+      <% if (!currentUser) { %>
+        <a class="<%= helpers.isActivePath(currentPath, '/login') %>" href="/login">Login</a>
+        <a class="btn btn--primary btn--small" href="/register">Get Started</a>
+      <% } %>
+
+      <% if (currentUser?.role === 'student') { %>
+        <a class="<%= helpers.isActivePath(currentPath, '/student/dashboard') %>" href="/student/dashboard">Dashboard</a>
+        <a class="<%= helpers.isActivePath(currentPath, '/student/profile') %>" href="/student/profile">Profile</a>
+        <a class="<%= helpers.isActivePath(currentPath, '/student/applications') %>" href="/student/applications">Applications</a>
+      <% } %>
+
+      <% if (currentUser?.role === 'industry') { %>
+        <a class="<%= helpers.isActivePath(currentPath, '/industry/dashboard') %>" href="/industry/dashboard">Dashboard</a>
+        <a class="<%= helpers.isActivePath(currentPath, '/industry/profile') %>" href="/industry/profile">Company</a>
+        <a class="<%= helpers.isActivePath(currentPath, '/industry/internships') %>" href="/industry/internships">Internships</a>
+        <a class="<%= helpers.isActivePath(currentPath, '/industry/applications') %>" href="/industry/applications">Applicants</a>
+      <% } %>
+
+      <% if (currentUser?.role === 'admin') { %>
+        <a class="<%= helpers.isActivePath(currentPath, '/admin/dashboard') %>" href="/admin/dashboard">Dashboard</a>
+        <a class="<%= helpers.isActivePath(currentPath, '/admin/users') %>" href="/admin/users">Users</a>
+        <a class="<%= helpers.isActivePath(currentPath, '/admin/internships') %>" href="/admin/internships">Internships</a>
+        <a class="<%= helpers.isActivePath(currentPath, '/admin/reports') %>" href="/admin/reports">Reports</a>
+        <a class="<%= helpers.isActivePath(currentPath, '/admin/activities') %>" href="/admin/activities">Activity</a>
+      <% } %>
+
+      <% if (currentUser) { %>
+        <a class="<%= helpers.isActivePath(currentPath, '/notifications') %>" href="/notifications">
+          Notifications
+          <% if (unreadNotifications) { %>
+            <span class="badge badge--danger badge--tiny"><%= unreadNotifications %></span>
+          <% } %>
+        </a>
+        <div class="nav-user">
+          <span><%= currentUser.full_name %></span>
+          <small><%= helpers.titleize(currentUser.role) %></small>
+        </div>
+        <form action="/logout" method="post">
+          <button class="btn btn--ghost btn--small" type="submit">Logout</button>
+        </form>
+      <% } %>
+    </nav>
+  </div>
+</header>

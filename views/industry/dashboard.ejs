@@ -1,0 +1,73 @@
+<section class="shell page-header">
+  <div>
+    <span class="eyebrow">Industry Dashboard</span>
+    <h1>Recruit, review, and respond from one workspace.</h1>
+    <p>Manage internship postings, track applicants, schedule interviews, and communicate efficiently.</p>
+  </div>
+</section>
+
+<section class="shell stats-grid">
+  <article class="metric-card">
+    <span class="metric-card__label">Internships</span>
+    <strong><%= counts.internships || 0 %></strong>
+  </article>
+  <article class="metric-card">
+    <span class="metric-card__label">Applicants</span>
+    <strong><%= counts.applicants || 0 %></strong>
+  </article>
+  <article class="metric-card">
+    <span class="metric-card__label">Interviews</span>
+    <strong><%= counts.interviews || 0 %></strong>
+  </article>
+  <article class="metric-card">
+    <span class="metric-card__label">New applications</span>
+    <strong><%= counts.newApplications || 0 %></strong>
+  </article>
+</section>
+
+<section class="shell dashboard-grid">
+  <article class="card">
+    <div class="card-head">
+      <h2>Latest internship posts</h2>
+      <a href="/industry/internships">Manage all</a>
+    </div>
+    <% if (!internships.length) { %>
+      <%- include('../partials/empty-state', { title: 'No internships posted yet', text: 'Create your first internship listing to start receiving applications.', actionHref: '/industry/internships/new', actionLabel: 'Post internship' }) %>
+    <% } %>
+    <% internships.forEach((internship) => { %>
+      <a class="list-row" href="/industry/internships/<%= internship.id %>/edit">
+        <div>
+          <strong><%= internship.title %></strong>
+          <p><%= internship.location %> • <%= internship.work_mode %></p>
+        </div>
+        <span class="badge badge--accent"><%= internship.applicant_count %> applicants</span>
+      </a>
+    <% }) %>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <h2>Recent applicants</h2>
+      <a href="/industry/applications">View all</a>
+    </div>
+    <% if (!latestApplications.length) { %>
+      <%- include('../partials/empty-state', { title: 'No applicants yet', text: 'Applications will appear here as students respond to your listings.', actionHref: '/industry/internships/new', actionLabel: 'Post internship' }) %>
+    <% } %>
+    <% latestApplications.forEach((application) => { %>
+      <a class="list-row" href="/industry/applications/<%= application.id %>">
+        <div>
+          <strong><%= application.student_name %></strong>
+          <p><%= application.title %></p>
+        </div>
+        <span class="badge badge--<%= helpers.statusTone(application.status) %>"><%= helpers.statusLabel(application.status) %></span>
+      </a>
+    <% }) %>
+  </article>
+
+  <article class="card card--accent">
+    <h2>Company snapshot</h2>
+    <p><strong><%= profile?.company_name || 'Update your company profile' %></strong></p>
+    <p><%= profile?.description || 'Add a strong description so students understand your mission and opportunities.' %></p>
+    <a class="btn btn--secondary" href="/industry/profile">Edit company profile</a>
+  </article>
+</section>

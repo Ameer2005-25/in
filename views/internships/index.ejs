@@ -1,0 +1,88 @@
+<section class="shell page-header">
+  <div>
+    <span class="eyebrow">Internship Search</span>
+    <h1>Find the right opportunity faster.</h1>
+    <p>Browse open internships and refine by location, industry, work mode, duration, and keywords.</p>
+  </div>
+</section>
+
+<section class="shell filter-card">
+  <form action="/internships" method="get" class="form-grid form-grid--compact">
+    <label class="field field--full">
+      <span>Keyword</span>
+      <input type="text" name="query" value="<%= filters.query %>" placeholder="Role, skill, or company" />
+    </label>
+
+    <label class="field">
+      <span>Location</span>
+      <select name="location">
+        <option value="">All locations</option>
+        <% filterOptions.locations.forEach((location) => { %>
+          <option value="<%= location %>" <%= filters.location === location ? 'selected' : '' %>><%= location %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Industry</span>
+      <select name="industry">
+        <option value="">All industries</option>
+        <% filterOptions.industries.forEach((industry) => { %>
+          <option value="<%= industry %>" <%= filters.industry === industry ? 'selected' : '' %>><%= industry %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Work mode</span>
+      <select name="workMode">
+        <option value="">Any</option>
+        <% constants.workModes.forEach((mode) => { %>
+          <option value="<%= mode %>" <%= filters.workMode === mode ? 'selected' : '' %>><%= mode %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Duration</span>
+      <select name="maxDuration">
+        <option value="">Any length</option>
+        <option value="8" <%= filters.maxDuration === '8' ? 'selected' : '' %>>Up to 8 weeks</option>
+        <option value="12" <%= filters.maxDuration === '12' ? 'selected' : '' %>>Up to 12 weeks</option>
+        <option value="24" <%= filters.maxDuration === '24' ? 'selected' : '' %>>Up to 24 weeks</option>
+      </select>
+    </label>
+
+    <div class="form-actions form-actions--full">
+      <button class="btn btn--primary" type="submit">Apply filters</button>
+      <a class="btn btn--ghost" href="/internships">Reset</a>
+    </div>
+  </form>
+</section>
+
+<section class="shell card-grid">
+  <% if (!internships.length) { %>
+    <%- include('../partials/empty-state', { title: 'No internships found', text: 'Try widening your search or clearing a few filters.', actionHref: '/internships', actionLabel: 'Clear filters' }) %>
+  <% } %>
+
+  <% internships.forEach((internship) => { %>
+    <article class="card internship-card">
+      <div class="internship-card__top">
+        <span class="badge badge--info"><%= internship.work_mode %></span>
+        <span class="badge badge--<%= helpers.statusTone(internship.status) %>"><%= helpers.statusLabel(internship.status) %></span>
+      </div>
+      <h2><a href="/internships/<%= internship.id %>"><%= internship.title %></a></h2>
+      <p class="muted"><%= internship.company_name %> • <%= internship.location %></p>
+      <p><%= helpers.shortText(internship.description, 130) %></p>
+      <div class="card-meta">
+        <span><%= internship.industry %></span>
+        <span><%= internship.duration_weeks %> weeks</span>
+        <span><%= internship.stipend || 'Stipend not listed' %></span>
+      </div>
+      <div class="card-footer">
+        <span class="muted"><%= internship.application_count %> applications</span>
+        <a class="btn btn--secondary btn--small" href="/internships/<%= internship.id %>">View details</a>
+      </div>
+    </article>
+  <% }) %>
+</section>

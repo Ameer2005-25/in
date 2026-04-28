@@ -1,0 +1,99 @@
+<section class="shell hero">
+  <div class="hero__content">
+    <span class="eyebrow">Internship Connection Platform</span>
+    <h1>Build a better bridge between students and industry.</h1>
+    <p>
+      This portal helps students discover internships, lets industries manage applicants,
+      and gives administrators full visibility over platform activity, communication, and disputes.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="/internships">Explore Internships</a>
+      <% if (!currentUser) { %>
+        <a class="btn btn--secondary" href="/register">Create Account</a>
+      <% } %>
+      <% if (currentUser) { %>
+        <a class="btn btn--secondary" href="<%= currentUser.role === 'student' ? '/student/dashboard' : currentUser.role === 'industry' ? '/industry/dashboard' : '/admin/dashboard' %>">Open Dashboard</a>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="hero__panel">
+    <div class="hero-card hero-card--accent">
+      <strong>What this project covers</strong>
+      <ul class="feature-list">
+        <li>Student registration, profile creation, resume upload, search, apply, and tracking</li>
+        <li>Industry registration, internship posting, applicant review, status updates, and interviews</li>
+        <li>Admin oversight, moderation, activity monitoring, reports, and dispute handling</li>
+        <li>In-app notifications, optional email delivery, privacy guidance, and secure access patterns</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="shell stats-grid">
+  <article class="metric-card">
+    <span class="metric-card__label">Students</span>
+    <strong><%= stats.students %></strong>
+    <p>Profiles created for internship seekers.</p>
+  </article>
+  <article class="metric-card">
+    <span class="metric-card__label">Industries</span>
+    <strong><%= stats.industries %></strong>
+    <p>Recruiters and companies using the platform.</p>
+  </article>
+  <article class="metric-card">
+    <span class="metric-card__label">Open Internships</span>
+    <strong><%= stats.internships %></strong>
+    <p>Live opportunities ready for applications.</p>
+  </article>
+  <article class="metric-card">
+    <span class="metric-card__label">Applications</span>
+    <strong><%= stats.applications %></strong>
+    <p>Applications tracked across the portal.</p>
+  </article>
+</section>
+
+<section class="shell section-grid">
+  <article class="card card--feature">
+    <div class="card__icon">01</div>
+    <h2>For Students</h2>
+    <p>Create a profile, upload a resume, filter opportunities, apply online, and track every stage from review to interview.</p>
+  </article>
+  <article class="card card--feature">
+    <div class="card__icon">02</div>
+    <h2>For Industries</h2>
+    <p>Post internships, review applications, shortlist candidates, schedule interviews, and message applicants in one place.</p>
+  </article>
+  <article class="card card--feature">
+    <div class="card__icon">03</div>
+    <h2>For Admins</h2>
+    <p>Moderate platform activity, resolve reports, monitor usage, and keep the internship marketplace safe and operational.</p>
+  </article>
+</section>
+
+<section class="shell section-header">
+  <div>
+    <span class="eyebrow">Featured Opportunities</span>
+    <h2>Internships ready for applications</h2>
+  </div>
+  <a class="btn btn--ghost" href="/internships">View all</a>
+</section>
+
+<section class="shell card-grid">
+  <% featuredInternships.forEach((internship) => { %>
+    <article class="card internship-card">
+      <div class="internship-card__top">
+        <span class="badge badge--info"><%= internship.work_mode %></span>
+        <span class="badge badge--<%= helpers.statusTone(internship.status) %>"><%= helpers.statusLabel(internship.status) %></span>
+      </div>
+      <h3><a href="/internships/<%= internship.id %>"><%= internship.title %></a></h3>
+      <p class="muted"><%= internship.company_name %> • <%= internship.location %></p>
+      <p><%= helpers.shortText(internship.description, 110) %></p>
+      <div class="card-meta">
+        <span><%= internship.duration_weeks %> weeks</span>
+        <span><%= internship.stipend || 'Stipend disclosed during hiring' %></span>
+        <span><%= helpers.relativeDeadline(internship.application_deadline) %></span>
+      </div>
+    </article>
+  <% }) %>
+</section>

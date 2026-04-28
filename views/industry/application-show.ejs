@@ -1,0 +1,105 @@
+<section class="shell detail-hero">
+  <div class="detail-hero__content">
+    <span class="eyebrow"><%= application.title %></span>
+    <h1><%= application.student_name %></h1>
+    <p><%= application.headline || 'Applicant profile summary not provided yet.' %></p>
+    <div class="chip-row">
+      <span class="badge badge--<%= helpers.statusTone(application.status) %>"><%= helpers.statusLabel(application.status) %></span>
+      <span class="badge badge--neutral"><%= application.student_location || 'Location not provided' %></span>
+      <span class="badge badge--info"><%= application.degree || 'Degree not provided' %></span>
+    </div>
+  </div>
+
+  <aside class="detail-panel">
+    <div class="detail-panel__meta">
+      <div>
+        <span>Email</span>
+        <strong><%= application.student_email %></strong>
+      </div>
+      <div>
+        <span>College</span>
+        <strong><%= application.college || 'Not provided' %></strong>
+      </div>
+      <div>
+        <span>Graduation</span>
+        <strong><%= application.graduation_year || 'Not provided' %></strong>
+      </div>
+      <div>
+        <span>Applied on</span>
+        <strong><%= helpers.formatDateTime(application.applied_at) %></strong>
+      </div>
+    </div>
+
+    <% if (application.resume_path) { %>
+      <a class="btn btn--secondary btn--block" href="/applications/<%= application.id %>/resume">Download resume</a>
+    <% } %>
+  </aside>
+</section>
+
+<section class="shell split-layout">
+  <article class="card">
+    <h2>Cover letter</h2>
+    <p><%= application.cover_letter %></p>
+
+    <div class="note-box">
+      <strong>Skills</strong>
+      <p><%= application.skills || 'No skills listed yet.' %></p>
+    </div>
+
+    <% if (application.portfolio_url) { %>
+      <a class="btn btn--ghost" href="<%= application.portfolio_url %>" target="_blank" rel="noreferrer">Open portfolio</a>
+    <% } %>
+  </article>
+
+  <article class="card">
+    <h2>Update status and schedule</h2>
+    <form action="/industry/applications/<%= application.id %>/status" method="post" class="form-stack">
+      <label class="field">
+        <span>Status</span>
+        <select name="status" required>
+          <% applicationStatuses.forEach((item) => { %>
+            <option value="<%= item %>" <%= application.status === item ? 'selected' : '' %>><%= helpers.statusLabel(item) %></option>
+          <% }) %>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Interview time</span>
+        <input type="datetime-local" name="interviewAt" value="<%= application.interview_at ? application.interview_at.replace(' ', 'T').slice(0, 16) : '' %>" />
+      </label>
+
+      <label class="field">
+        <span>Internal note or message</span>
+        <textarea name="industryNotes" rows="4" placeholder="Add interview details, shortlist rationale, or next steps."><%= application.industry_notes || '' %></textarea>
+      </label>
+
+      <button class="btn btn--primary" type="submit">Save status</button>
+    </form>
+  </article>
+</section>
+
+<section class="shell card">
+  <h2>Conversation</h2>
+  <div class="conversation">
+    <% if (!messages.length) { %>
+      <p class="muted">No messages yet.</p>
+    <% } %>
+    <% messages.forEach((message) => { %>
+      <div class="message message--<%= message.sender_role %>">
+        <div class="message__meta">
+          <strong><%= message.sender_name %></strong>
+          <span><%= helpers.formatDateTime(message.created_at) %></span>
+        </div>
+        <p><%= message.body %></p>
+      </div>
+    <% }) %>
+  </div>
+
+  <form action="/industry/applications/<%= application.id %>/messages" method="post" class="form-stack">
+    <label class="field">
+      <span>Message candidate</span>
+      <textarea name="body" rows="4" placeholder="Share an update, request availability, or ask for more information." required></textarea>
+    </label>
+    <button class="btn btn--primary" type="submit">Send message</button>
+  </form>
+</section>

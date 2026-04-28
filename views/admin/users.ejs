@@ -1,0 +1,75 @@
+<section class="shell page-header">
+  <div>
+    <span class="eyebrow">User Management</span>
+    <h1>Search and moderate users.</h1>
+    <p>Review student and industry accounts, then activate or suspend access when needed.</p>
+  </div>
+</section>
+
+<section class="shell filter-card">
+  <form action="/admin/users" method="get" class="form-grid form-grid--compact">
+    <label class="field">
+      <span>Role</span>
+      <select name="role">
+        <option value="">All roles</option>
+        <option value="student" <%= filters.role === 'student' ? 'selected' : '' %>>Student</option>
+        <option value="industry" <%= filters.role === 'industry' ? 'selected' : '' %>>Industry</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Status</span>
+      <select name="status">
+        <option value="">Any status</option>
+        <option value="active" <%= filters.status === 'active' ? 'selected' : '' %>>Active</option>
+        <option value="suspended" <%= filters.status === 'suspended' ? 'selected' : '' %>>Suspended</option>
+      </select>
+    </label>
+
+    <label class="field field--full">
+      <span>Search</span>
+      <input type="text" name="query" value="<%= filters.query %>" placeholder="Name or email" />
+    </label>
+
+    <div class="form-actions form-actions--full">
+      <button class="btn btn--primary" type="submit">Apply filters</button>
+      <a class="btn btn--ghost" href="/admin/users">Reset</a>
+    </div>
+  </form>
+</section>
+
+<section class="shell">
+  <div class="table-card">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Email</th>
+          <th>Context</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach((user) => { %>
+          <tr>
+            <td><%= user.full_name %></td>
+            <td><%= helpers.titleize(user.role) %></td>
+            <td><%= user.email %></td>
+            <td><%= user.company_name || user.college || 'No extra profile data' %></td>
+            <td><span class="badge badge--<%= helpers.statusTone(user.status) %>"><%= helpers.statusLabel(user.status) %></span></td>
+            <td>
+              <form action="/admin/users/<%= user.id %>/status" method="post" class="inline-form">
+                <input type="hidden" name="status" value="<%= user.status === 'active' ? 'suspended' : 'active' %>" />
+                <button class="btn btn--<%= user.status === 'active' ? 'danger' : 'secondary' %> btn--small" type="submit">
+                  <%= user.status === 'active' ? 'Suspend' : 'Activate' %>
+                </button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>

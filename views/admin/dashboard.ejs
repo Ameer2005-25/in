@@ -1,0 +1,61 @@
+<section class="shell page-header">
+  <div>
+    <span class="eyebrow">Admin Control Room</span>
+    <h1>Monitor the whole internship ecosystem.</h1>
+    <p>Track activity, manage users, review content reports, and keep the platform healthy.</p>
+  </div>
+</section>
+
+<section class="shell stats-grid">
+  <article class="metric-card">
+    <span class="metric-card__label">Students</span>
+    <strong><%= metrics.students %></strong>
+  </article>
+  <article class="metric-card">
+    <span class="metric-card__label">Industries</span>
+    <strong><%= metrics.industries %></strong>
+  </article>
+  <article class="metric-card">
+    <span class="metric-card__label">Open internships</span>
+    <strong><%= metrics.openInternships %></strong>
+  </article>
+  <article class="metric-card">
+    <span class="metric-card__label">Open reports</span>
+    <strong><%= metrics.openReports %></strong>
+  </article>
+</section>
+
+<section class="shell dashboard-grid">
+  <article class="card">
+    <div class="card-head">
+      <h2>Recent reports</h2>
+      <a href="/admin/reports">Manage reports</a>
+    </div>
+    <% if (!recentReports.length) { %>
+      <%- include('../partials/empty-state', { title: 'No reports right now', text: 'When users flag content or disputes, those records will appear here.', actionHref: '/admin/reports', actionLabel: 'Open reports' }) %>
+    <% } %>
+    <% recentReports.forEach((report) => { %>
+      <a class="list-row" href="/admin/reports">
+        <div>
+          <strong><%= report.reporter_name %></strong>
+          <p><%= helpers.titleize(report.target_type) %> • <%= helpers.shortText(report.reason, 80) %></p>
+        </div>
+        <span class="badge badge--<%= helpers.statusTone(report.status) %>"><%= helpers.statusLabel(report.status) %></span>
+      </a>
+    <% }) %>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <h2>Activity feed</h2>
+      <a href="/admin/activities">View all</a>
+    </div>
+    <% recentActivities.forEach((activity) => { %>
+      <div class="timeline-item">
+        <strong><%= activity.full_name || 'System' %></strong>
+        <p><%= activity.action %></p>
+        <small><%= helpers.formatDateTime(activity.created_at) %></small>
+      </div>
+    <% }) %>
+  </article>
+</section>

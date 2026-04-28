@@ -1,0 +1,35 @@
+{
+  "name": "intern-platform",
+  "version": "1.0.0",
+  "description": "A full-stack internship connection platform for students, industries, and admins.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "internship",
+    "portal",
+    "student",
+    "industry",
+    "admin",
+    "express",
+    "sqlite"
+  ],
+  "author": "Codex",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.10.0",
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-ejs-layouts": "^2.5.1",
+    "express-rate-limit": "^7.4.1",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^6.10.0"
+  }
+}
